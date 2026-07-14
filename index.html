@@ -215,10 +215,15 @@ section{padding:100px 20px 60px; max-width:1080px; margin:0 auto; position:relat
 .char-chip:hover{border-color:var(--brass);}
 .char-chip .thumb{
   width:26px; height:26px; border-radius:50%; background:var(--slate);
-  display:flex; align-items:center; justify-content:center;
-  font-size:11px; font-weight:700; color:var(--paper); overflow:hidden; flex-shrink:0;
+  position:relative; overflow:hidden; flex-shrink:0;
 }
-.char-chip .thumb img{width:100%; height:100%; object-fit:cover;}
+.char-chip .thumb .init{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-size:11px; font-weight:700; color:var(--paper);
+}
+.char-chip .thumb img{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1;
+}
 
 /* ===== 인물 전체 검색 ===== */
 .char-toolbar{display:flex; gap:10px; margin-bottom:24px; flex-wrap:wrap;}
@@ -235,9 +240,15 @@ section{padding:100px 20px 60px; max-width:1080px; margin:0 auto; position:relat
 .char-card:hover{border-color:var(--brass); transform:translateY(-2px);}
 .char-card .thumb{
   width:56px; height:56px; border-radius:50%; margin:0 auto 10px; background:var(--slate);
-  display:flex; align-items:center; justify-content:center; font-weight:700; font-size:18px; overflow:hidden;
+  position:relative; overflow:hidden;
 }
-.char-card .thumb img{width:100%; height:100%; object-fit:cover;}
+.char-card .thumb .init{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:18px; color:var(--paper);
+}
+.char-card .thumb img{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1;
+}
 .char-card .nm{font-size:13.5px; color:var(--paper); font-weight:500;}
 .char-card .rl{font-size:11px; color:var(--paper-dim); margin-top:2px;}
 
@@ -264,10 +275,15 @@ section{padding:100px 20px 60px; max-width:1080px; margin:0 auto; position:relat
 .modal .portrait{
   width:88px; height:88px; border-radius:50%; border:3px solid var(--panel);
   position:absolute; left:24px; bottom:-44px; background:var(--slate);
-  display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:700;
   overflow:hidden;
 }
-.modal .portrait img{width:100%; height:100%; object-fit:cover;}
+.modal .portrait .init{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-size:30px; font-weight:700; color:var(--paper);
+}
+.modal .portrait img{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1;
+}
 .modal .mbody{padding:54px 24px 28px;}
 .modal .mname{font-size:22px; font-weight:700; color:var(--paper); font-family:'Noto Serif KR',serif;}
 .modal .mrole{font-size:13px; color:var(--brass); margin-top:2px;}
@@ -332,40 +348,40 @@ footer .hj{color:var(--brass-dim);}
 
   <div class="story-block">
     <span class="tag">壹 · 강림</span>
-    <p>태초, 하늘 아래 오직 <span class="hj">혼돈(混沌)</span>이 있었다 하더라. <span class="hj">환웅(桓雄)</span>이라 불리는 자, 스스로 신을 자처하며 인간의 땅을 탐하였으니, 이는 <span class="hj">홍익인간(弘益人間)</span>이 아니라 <span class="hj">지배(支配)</span>의 욕망이었다 전한다.</p>
-    <p>그가 처음 딛은 땅에는 이름이 없었다. 그는 그 땅에 <span class="hj">아사달(阿斯達)</span>이라 이름 붙이고, 하늘의 뜻을 대신 전할 것이라 선포하였다.</p>
+    <p>태초에, 하늘 아래 오직 <span class="hj">혼돈(混沌)</span>만이 있었느니라. <span class="hj">환웅(桓雄)</span>이라 하는 자, 스스로 신을 참칭(僭稱)하며 인간의 땅을 탐하였으니, 이는 <span class="hj">홍익인간(弘益人間)</span>의 뜻이 아니요 <span class="hj">지배(支配)</span>의 욕(慾)이었다 이르더라.</p>
+    <p>그가 처음 딛은 땅에는 본디 이름이 없었느니라. 그 땅에 <span class="hj">아사달(阿斯達)</span>이라 이름을 내리고, 하늘의 뜻을 대신 전하리라 선포하였다 하니라.</p>
   </div>
 
   <div class="divider">◇ ◈ ◇</div>
 
   <div class="story-block">
     <span class="tag">貳 · 삼신</span>
-    <p>환웅은 홀로 다스리지 아니하였다. 그를 따르던 세 신하 — <span class="hj">풍백(風伯)</span>, <span class="hj">우사(雨師)</span>, <span class="hj">운사(雲師)</span> — 에게 각기 하늘의 권능을 나누어 주었다 하니, 바람은 정보와 눈이 되고, 비는 사람을 먹이는 손이 되고, 구름은 사람을 무장시키는 팔이 되었다.</p>
-    <p>세월이 흐르며 세 신하의 권능은 신화가 아닌 <span class="hj">회사(會社)</span>가 되었다. 도시의 모든 국가가 그 아래 통합되니, 아사달은 나라가 아니라 하나의 거대한 <span class="hj">기업(企業)</span>이 되었다 하더라.</p>
+    <p>환웅은 홀로 다스리지 아니하였느니라. 그를 따르던 세 신하 — <span class="hj">풍백(風伯)</span>, <span class="hj">우사(雨師)</span>, <span class="hj">운사(雲師)</span> — 에게 각기 하늘의 권능을 나누어 내렸으니, 바람은 사람의 눈과 귀가 되고, 비는 사람을 먹이는 손이 되고, 구름은 사람을 무장케 하는 팔이 되었다 하더라.</p>
+    <p>세월이 흐르매 세 신하의 권능은 신화가 아니라 <span class="hj">회사(會社)</span>가 되었느니라. 나라마다 그 아래로 통합되니, 아사달은 나라가 아니라 하나의 거대한 <span class="hj">기업(企業)</span>이 되었다 이르노라.</p>
   </div>
 
   <div class="divider">◇ ◈ ◇</div>
 
   <div class="story-block">
     <span class="tag">參 · 신단수</span>
-    <p>환웅은 하늘과 땅을 잇겠다며 거대한 나무 한 그루를 세웠으니, 이를 <span class="hj">신단수(神檀樹)</span>라 불렀다. 잎새는 하늘에 닿아 <span class="hj">환웅</span>의 궁이 되고, 가지는 그를 섬기는 자들의 거처가 되고, 뿌리는 땅을 딛고 선 백성들의 자리가 되었다.</p>
-    <p>이후 아사달의 모든 자는 신단수 어디에 서 있느냐로 나뉘게 되었으니, 이는 오르는 자와 오르지 못하는 자의 경계였다.</p>
+    <p>환웅이 이르되, 하늘과 땅을 잇겠다 하여 거대한 나무 한 그루를 세우니, 이를 <span class="hj">신단수(神檀樹)</span>라 하였느니라. 잎새는 하늘에 닿아 <span class="hj">환웅</span>의 궁이 되고, 가지는 그를 섬기는 자들의 거처가 되고, 뿌리는 땅을 딛고 선 백성의 자리가 되었다 하더라.</p>
+    <p>이후 아사달의 모든 자는 신단수 어디에 서 있는가로 나뉘게 되었으니, 이는 곧 오르는 자와 오르지 못하는 자를 가르는 경계였느니라.</p>
   </div>
 
   <div class="divider">◇ ◈ ◇</div>
 
   <div class="story-block">
     <span class="tag">肆 · 웅호의 우화</span>
-    <p>전하기를, 곰과 범이 사람이 되고자 환웅을 찾았다 하였다. 곰은 그가 내린 쇠붙이와 회로를 몸에 받아들여 사람으로 인정받았고, 범은 그것을 거부한 채 동굴을 나섰다 하니 — 이것이 오늘날 <span class="hj">웅족(熊族)</span>과 <span class="hj">호족(虎族)</span>, 두 용병단의 시작이라 전한다.</p>
-    <p>받아들인 자는 힘을 얻었으나 무언가를 잃었고, 거부한 자는 순수함을 지켰으나 아무도 그들을 반기지 않았다.</p>
+    <p>전하여 이르기를, 곰과 범이 사람이 되고자 환웅을 찾아왔다 하였느니라. 곰은 그가 내린 쇠붙이와 회로(回路)를 몸에 받아들여 마침내 사람으로 인정받았고, 범은 이를 거부한 채 동굴을 나섰다 하니 — 이것이 오늘날 <span class="hj">웅족(熊族)</span>과 <span class="hj">호족(虎族)</span>, 두 용병단의 시초라 전하느니라.</p>
+    <p>받아들인 자는 힘을 얻었으되 무언가를 잃었고, 거부한 자는 순수함을 지켰으되 그 누구도 그들을 반기지 아니하였다 하더라.</p>
   </div>
 
   <div class="divider">◇ ◈ ◇</div>
 
   <div class="story-block final">
     <span class="tag">伍 · 지금</span>
-    <p>그로부터 수백 년, 아사달은 신단수처럼 위로 갈수록 좁아지고 아래로 갈수록 무거워졌다. 그리고 지금, 천궁 깊은 곳에서 하나의 명(命)이 내려왔다 하더라.</p>
-    <p><span class="hj">「프로토콜 제로: 단군」</span> — 신시개천이, 다시 시작된다.</p>
+    <p>그로부터 수백 년이 흐르니, 아사달은 신단수와 같이 위로 갈수록 좁아지고 아래로 갈수록 무거워졌느니라. 그리고 지금, 천궁 깊은 곳으로부터 하나의 명(命)이 내려왔다 하더라.</p>
+    <p><span class="hj">신시개천(神市開天)</span>이, 다시 열리려 하는도다.</p>
   </div>
 
   <div style="margin-top:14vh; text-align:center; color:var(--paper-dim); font-size:12px; letter-spacing:0.1em;">
@@ -400,9 +416,9 @@ footer .hj{color:var(--brass-dim);}
   <h3 style="font-size:19px; margin-bottom:6px; color:var(--paper);">삼신(三神) — 거대기업</h3>
   <p class="sec-desc" style="margin-bottom:16px;">단군신화의 풍백·우사·운사에서 모티브를 딴 세 메가코프가 아사달의 실질적 지배자다.</p>
   <div class="corp-row">
-    <div class="corp"><div class="name">풍백 <span class="hj">風伯</span></div><div class="biz">정보통신</div><p>최하층부터 중층부까지 전 구역을 감시·기록하며, 아사달의 모든 네트워크(가람)를 구축·관리한다.</p></div>
-    <div class="corp"><div class="name">우사 <span class="hj">雨師</span></div><div class="biz">생필품·식품</div><p>가전제품과 식료품, 보급형 사이버웨어를 생산한다. 하층부에 납품되는 대량생산 통조림이 대표적이다.</p></div>
-    <div class="corp"><div class="name">운사 <span class="hj">雲師</span></div><div class="biz">군수물품</div><p>군용 사이버웨어와 군수물자를 제작하며, 비허가 물품을 암시장에 유통하는 것으로도 악명 높다.</p></div>
+    <div class="corp"><div class="name">풍백 <span class="hj">風伯</span></div><div class="biz">정보통신</div><p>아사달의 통신망과 방송, 네트워크(가람) 인프라를 구축·운영하는 정보통신 기업으로 알려져 있다.</p></div>
+    <div class="corp"><div class="name">우사 <span class="hj">雨師</span></div><div class="biz">생필품·식품</div><p>가전제품과 식료품을 생산·유통하며, 보급형 사이버웨어도 함께 제작하는 생활필수 기업으로 알려져 있다.</p></div>
+    <div class="corp"><div class="name">운사 <span class="hj">雲師</span></div><div class="biz">군수물품</div><p>군용 사이버웨어와 군수물자를 제작·공급하는 방위산업 기업으로 알려져 있다.</p></div>
   </div>
 
   <div class="codewall">
@@ -486,7 +502,7 @@ const REGIONS = [
 /* =========================================================
    인물 추가 가이드: CHARACTERS 배열에 객체를 추가하세요.
    code: 이미지 코드(P#), region: 위 REGIONS의 id와 일치해야 함
-   img: https://igx.kr/v/J6/{code}/0  형태 자동 생성
+   img: /img/{번호}  형태로 자동 생성 (code의 P를 뗀 숫자 사용)
    ========================================================= */
 const CHARACTERS = [
   {code:"P27", name:"환웅", role:"미지의 존재 · 아사달의 창건자", tier:"leaf", region:"cheongung", age:"불명", gender:"불명", keywords:["초월적","무표정","절대적"], desc:"실체를 직접 목격한 자가 없으며, 천궁 내부에서 신탁 형태의 음성으로만 존재를 드러낸다. 모든 명령은 왕검을 통해 하달된다.", quote:"신시는, 다시 열린다."},
@@ -555,7 +571,7 @@ const TERMS = [
   {name:"왕검", hj:"王儉", desc:"환웅을 섬기는 신관. 중층부 소속."},
   {name:"사관", hj:"史官", desc:"기자를 지칭하는 말. 중층부 소속."},
   {name:"천부인 / 천부삼인", hj:"天符三印", desc:"환웅이 도시를 세우며 설치했다고 알려진 세 신기. 실제로는 코드-청동검·청동거울·청동방울로 불리는 군사 명령어다."},
-  {name:"단군 / 신시개천", hj:"神市開天", desc:"환웅이 발동하는 '프로토콜 제로: 단군'과 함께 시작되는 계획. 아사달 하층·중층을 극소수만 남기고 몰살한 뒤 새로운 아사달을 세우는 것을 목표로 한다."},
+  {name:"단군 / 신시개천", hj:"神市開天", desc:"환웅이 발동하는 계획으로, 아사달 하층·중층을 극소수만 남기고 몰살한 뒤 새로운 아사달을 세우는 것을 목표로 한다."},
 ];
 
 /* ================= 렌더링 ================= */
@@ -563,8 +579,9 @@ const grid = document.getElementById("regionGrid");
 const detailBox = document.getElementById("regionDetail");
 const tierLabel = {leaf:"잎새", branch:"가지", root:"뿌리"};
 
-function imgTag(code, size){
-  return `<img src="https://igx.kr/v/J6/${code}/0" alt="" onerror="this.style.display='none'; this.parentElement.dataset.fallback='1';">`;
+function imgTag(code){
+  const num = code.replace("P","");
+  return `<img src="/img/${num}" alt="" onerror="this.remove();">`;
 }
 
 REGIONS.forEach(r=>{
@@ -671,11 +688,6 @@ TERMS.forEach(t=>{
   });
   termList.appendChild(item);
 });
-
-/* fallback 이니셜 표시용 CSS 보정 */
-const style = document.createElement("style");
-style.textContent = `.thumb img, .portrait img{display:block;} .init{display:none;} [data-fallback="1"] + .init{display:flex; width:100%; height:100%; align-items:center; justify-content:center;}`;
-document.head.appendChild(style);
 
 /* 스크롤 리빌 + 배경 전환 + 네비 하이라이트 */
 const blocks = document.querySelectorAll(".story-block");
