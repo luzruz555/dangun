@@ -40,3 +40,673 @@ h1,h2,h3,h4{font-family:'Noto Serif KR', serif;}
   position:fixed; inset:0; z-index:-1; pointer-events:none;
   background:
     radial-gradient(ellipse 80% 50% at 50% -10%, rgba(163,52,31,0.10), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 100%, rgba(61,90,104,0.12), transparent 60%);
+  transition:background 0.6s ease;
+}
+#bgfx::before{
+  content:"";
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(201,168,118,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,118,0.035) 1px, transparent 1px);
+  background-size:42px 42px;
+  opacity:0.4;
+}
+
+/* ===== 상단 네비 ===== */
+nav{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 20px;
+  background:rgba(10,9,8,0.82);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+nav .brand{
+  font-family:'Noto Serif KR', serif; font-weight:700; font-size:15px;
+  color:var(--brass); letter-spacing:0.04em;
+  display:flex; align-items:center; gap:8px;
+}
+nav .brand .turn{
+  font-family:'JetBrains Mono', monospace; font-size:10px; color:var(--paper-dim);
+  border:1px solid var(--line); padding:2px 7px; border-radius:2px;
+}
+nav .links{display:flex; gap:2px;}
+nav .links a{
+  color:var(--paper-dim); text-decoration:none; font-size:12.5px;
+  padding:8px 10px; border-radius:3px; transition:all 0.2s;
+  white-space:nowrap;
+}
+nav .links a:hover, nav .links a.active{color:var(--paper); background:rgba(201,168,118,0.08);}
+#navToggle{display:none; background:none; border:none; color:var(--brass); font-size:20px; cursor:pointer;}
+
+@media(max-width:760px){
+  nav .links{
+    position:fixed; top:52px; left:0; right:0;
+    flex-direction:column; background:rgba(10,9,8,0.97);
+    padding:8px; border-bottom:1px solid var(--line);
+    transform:translateY(-130%); transition:transform 0.3s ease;
+  }
+  nav .links.open{transform:translateY(0);}
+  nav .links a{padding:12px 14px; font-size:14px;}
+  #navToggle{display:block;}
+}
+
+/* ===== 공통 섹션 ===== */
+section{padding:100px 20px 60px; max-width:1080px; margin:0 auto; position:relative;}
+.eyebrow{
+  font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.15em;
+  color:var(--cinnabar-bright); text-transform:uppercase; margin-bottom:10px;
+  display:flex; align-items:center; gap:8px;
+}
+.eyebrow::before{content:"◈"; color:var(--brass);}
+.sec-title{font-size:clamp(26px,5vw,40px); font-weight:700; margin-bottom:14px; color:var(--paper);}
+.sec-desc{color:var(--paper-dim); max-width:640px; margin-bottom:44px; font-size:15px;}
+/* ===== 프롤로그 ===== */
+#prologue{
+  min-height:100vh; padding-top:140px;
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+}
+.title-block{margin-bottom:14vh;}
+.title-block .hanja-big{
+  font-size:13px; letter-spacing:0.5em; color:var(--brass-dim); margin-bottom:18px;
+}
+.title-block h1{
+  font-size:clamp(38px,8vw,74px); color:var(--paper); font-weight:900;
+  letter-spacing:0.02em; line-height:1.15;
+}
+.title-block h1 span{color:var(--cinnabar-bright);}
+.title-block .sub{margin-top:18px; color:var(--paper-dim); font-size:14px; letter-spacing:0.08em;}
+.scroll-cue{margin-top:60px; font-size:11px; color:var(--brass-dim); letter-spacing:0.2em; animation:pulse 2.2s infinite;}
+@keyframes pulse{0%,100%{opacity:0.4;}50%{opacity:1;}}
+
+.story-block{
+  max-width:620px; margin:14vh auto; opacity:0; transform:translateY(28px);
+  transition:opacity 0.9s ease, transform 0.9s ease;
+}
+.story-block.visible{opacity:1; transform:translateY(0);}
+.story-block .tag{
+  font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--slate-bright);
+  letter-spacing:0.15em; margin-bottom:16px; display:block;
+}
+.story-block p{
+  font-family:'Noto Serif KR', serif; font-size:clamp(16px,2.6vw,20px);
+  color:var(--paper); line-height:2; text-align:left;
+}
+.story-block p + p{margin-top:22px;}
+.story-block .hj{color:var(--brass); font-size:0.78em;}
+.story-block.final p{color:var(--cinnabar-bright); font-weight:600;}
+.divider{
+  width:100%; max-width:620px; margin:8vh auto; text-align:center;
+  color:var(--brass-dim); font-size:13px; letter-spacing:0.4em;
+}
+
+/* ===== 세계관 ===== */
+.world-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:50px;}
+.tier{
+  background:var(--panel); border:1px solid var(--line); border-radius:6px;
+  padding:22px 18px; position:relative; overflow:hidden;
+}
+.tier::before{content:""; position:absolute; top:0; left:0; right:0; height:3px;}
+.tier.leaf::before{background:var(--brass);}
+.tier.branch::before{background:var(--slate-bright);}
+.tier.root::before{background:var(--cinnabar-bright);}
+.tier h4{font-size:16px; color:var(--paper); margin-bottom:4px;}
+.tier .hj-sub{font-size:11px; color:var(--brass-dim); margin-bottom:12px; display:block;}
+.tier p{font-size:13px; color:var(--paper-dim); line-height:1.6;}
+@media(max-width:700px){.world-grid{grid-template-columns:1fr;}}
+
+.corp-row{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:14px;}
+.corp{background:var(--panel-2); border:1px solid var(--line); border-radius:6px; padding:18px;}
+.corp .name{font-family:'Noto Serif KR',serif; font-weight:700; color:var(--brass); font-size:16px;}
+.corp .biz{font-size:12px; color:var(--slate-bright); margin:4px 0 8px;}
+.corp p{font-size:12.5px; color:var(--paper-dim);}
+@media(max-width:700px){.corp-row{grid-template-columns:1fr;}}
+
+.codewall{margin-top:36px; background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:24px;}
+.codewall h4{color:var(--cinnabar-bright); font-size:14px; margin-bottom:14px;}
+.code-item{display:flex; gap:14px; padding:10px 0; border-bottom:1px dashed var(--line); font-size:13px;}
+.code-item:last-child{border-bottom:none;}
+.code-item .k{font-family:'JetBrains Mono',monospace; color:var(--brass); min-width:150px; flex-shrink:0;}
+.code-item .v{color:var(--paper-dim);}
+
+/* ===== 지역 ===== */
+#regionAddNote{
+  font-size:12px; color:var(--paper-dim); background:var(--panel);
+  border:1px dashed var(--line); border-radius:6px; padding:14px 16px; margin-bottom:30px;
+}
+#regionAddNote code{color:var(--brass); font-family:'JetBrains Mono',monospace;}
+
+.region-tier-group{margin-bottom:40px;}
+.region-tier-title{
+  font-size:15px; color:var(--paper-dim); margin-bottom:16px;
+  padding-bottom:8px; border-bottom:1px solid var(--line);
+  display:flex; align-items:center; gap:8px;
+}
+.region-tier-title::before{content:"■"; font-size:10px;}
+.region-tier-title.tier-leaf{color:var(--brass);}
+.region-tier-title.tier-branch{color:var(--slate-bright);}
+.region-tier-title.tier-root{color:var(--cinnabar-bright);}
+
+.region-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px;}
+.region-card{
+  background:var(--panel); border:1px solid var(--line); border-radius:8px;
+  padding:20px; transition:border-color 0.2s;
+  position:relative; overflow:hidden;
+}
+.region-card:hover{border-color:var(--brass-dim);}
+.region-card .tier-tag{
+  font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.1em;
+  padding:2px 8px; border-radius:10px; display:inline-block; margin-bottom:12px;
+}
+.tier-tag.leaf{background:rgba(201,168,118,0.15); color:var(--brass);}
+.tier-tag.branch{background:rgba(95,139,156,0.15); color:var(--slate-bright);}
+.tier-tag.root{background:rgba(210,74,46,0.15); color:var(--cinnabar-bright);}
+.region-card h4{font-size:17px; color:var(--paper); margin-bottom:4px;}
+.region-card .hj-sub{font-size:11px; color:var(--brass-dim); display:block; margin-bottom:10px;}
+.region-card p{font-size:12.5px; color:var(--paper-dim);}
+
+/* ===== 인물 전체 검색 ===== */
+.char-toolbar{display:flex; gap:10px; margin-bottom:24px; flex-wrap:wrap;}
+.char-toolbar input, .char-toolbar select{
+  background:var(--panel); border:1px solid var(--line); color:var(--paper);
+  padding:10px 14px; border-radius:6px; font-family:'Noto Sans KR',sans-serif; font-size:13px;
+}
+.char-toolbar input{flex:1; min-width:180px;}
+.char-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px;}
+.char-card{
+  background:var(--panel); border:1px solid var(--line); border-radius:8px;
+  padding:14px; text-align:center; cursor:pointer; transition:all 0.2s;
+}
+.char-card:hover{border-color:var(--brass); transform:translateY(-2px);}
+.char-card .thumb{
+  width:56px; height:56px; border-radius:50%; margin:0 auto 10px; background:var(--slate);
+  position:relative; overflow:hidden;
+}
+.char-card .thumb .init{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:18px; color:var(--paper);
+}
+.char-card .thumb img{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1;
+}
+.char-card .nm{font-size:13.5px; color:var(--paper); font-weight:500;}
+.char-card .rl{font-size:11px; color:var(--paper-dim); margin-top:2px;}
+
+/* ===== 모달 ===== */
+#modalOverlay{
+  position:fixed; inset:0; background:rgba(6,5,4,0.82); backdrop-filter:blur(4px);
+  z-index:1000; display:none; align-items:center; justify-content:center; padding:20px;
+}
+#modalOverlay.open{display:flex;}
+.modal{
+  background:var(--panel); border:1px solid var(--brass-dim); border-radius:10px;
+  max-width:520px; width:100%; max-height:86vh; overflow-y:auto; position:relative;
+  animation:modalIn 0.25s ease;
+}
+@keyframes modalIn{from{opacity:0; transform:translateY(14px) scale(0.98);} to{opacity:1; transform:translateY(0) scale(1);}}
+.modal .close{
+  position:absolute; top:14px; right:16px; background:none; border:none;
+  color:var(--paper-dim); font-size:20px; cursor:pointer; z-index:2;
+}
+.modal .banner{
+  height:90px; background:linear-gradient(120deg, var(--slate), var(--panel-2));
+  position:relative;
+}
+.modal .portrait{
+  width:88px; height:88px; border-radius:50%; border:3px solid var(--panel);
+  position:absolute; left:24px; top:46px; background:var(--slate);
+  overflow:hidden; z-index:2;
+}
+.modal .portrait .init{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-size:30px; font-weight:700; color:var(--paper);
+}
+.modal .portrait img{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1;
+}
+.modal .mbody{padding:54px 24px 28px;}
+.modal .mname{font-size:22px; font-weight:700; color:var(--paper); font-family:'Noto Serif KR',serif;}
+.modal .mrole{font-size:13px; color:var(--brass); margin-top:2px;}
+.modal .mmeta{
+  display:flex; gap:14px; font-size:12px; color:var(--paper-dim); margin-top:10px;
+  font-family:'JetBrains Mono',monospace;
+}
+.modal .mkeywords{display:flex; gap:6px; flex-wrap:wrap; margin-top:14px;}
+.modal .mkeywords span{
+  background:rgba(201,168,118,0.12); color:var(--brass); font-size:11px;
+  padding:4px 10px; border-radius:12px;
+}
+.modal .mdesc{font-size:13.5px; color:var(--paper-dim); margin-top:16px; line-height:1.75;}
+.modal .mquote{
+  margin-top:18px; padding:14px 16px; background:var(--ink); border-left:2px solid var(--cinnabar-bright);
+  font-family:'Noto Serif KR',serif; font-size:14px; color:var(--paper); border-radius:0 6px 6px 0;
+}
+
+/* ===== 용어 ===== */
+.term-list{border-top:1px solid var(--line);}
+.term{border-bottom:1px solid var(--line);}
+.term-q{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:18px 4px; cursor:pointer; user-select:none;
+}
+.term-q .tname{font-size:16px; color:var(--paper); font-weight:500;}
+.term-q .tname .hj{color:var(--brass-dim); font-size:0.75em; margin-left:6px;}
+.term-q .arrow{color:var(--brass-dim); transition:transform 0.2s; font-size:12px;}
+.term.open .arrow{transform:rotate(180deg);}
+.term-a{max-height:0; overflow:hidden; transition:max-height 0.3s ease;}
+.term.open .term-a{max-height:220px;}
+.term-a p{font-size:13.5px; color:var(--paper-dim); padding:0 4px 18px; max-width:640px;}
+
+footer{text-align:center; padding:50px 20px 70px; color:var(--paper-dim); font-size:12px;}
+footer .hj{color:var(--brass-dim);}
+</style>
+</head>
+<body>
+
+<div id="bgfx"></div>
+
+<nav>
+  <div class="brand">阿斯達 <span class="turn mono" id="turnCounter">TURN 001</span></div>
+  <button id="navToggle">☰</button>
+  <div class="links" id="navLinks">
+    <a href="#prologue">서장</a>
+    <a href="#world">세계관</a>
+    <a href="#regions">지역</a>
+    <a href="#characters">인물</a>
+    <a href="#terms">용어</a>
+  </div>
+</nav>
+
+<!-- ============ 프롤로그 ============ -->
+<section id="prologue">
+  <div class="title-block">
+    <div class="hanja-big">阿 斯 達 年 代 記</div>
+    <h1>단군은,<br><span>내려오지 않았다</span></h1>
+    <div class="sub">— 신시개천 이전의 기록 —</div>
+  </div>
+  <div class="scroll-cue">↓ 두루마리를 넘기듯, 아래로</div>
+
+  <div class="story-block">
+    <span class="tag">壹 · 강림</span>
+    <p>태초에, 하늘 아래 오직 <span class="hj">혼돈(混沌)</span>만이 있었느니라. <span class="hj">환웅(桓雄)</span>이라 하는 자, 스스로 신을 참칭(僭稱)하며 인간의 땅을 탐하였으니, 이는 <span class="hj">홍익인간(弘益人間)</span>의 뜻이 아니요 <span class="hj">지배(支配)</span>의 욕(慾)이었다 이르더라.</p>
+    <p>그가 처음 딛은 땅에는 본디 이름이 없었느니라. 그 땅에 <span class="hj">아사달(阿斯達)</span>이라 이름을 내리고, 하늘의 뜻을 대신 전하리라 선포하였다 하니라.</p>
+  </div>
+  <div class="divider">◇ ◈ ◇</div>
+
+  <div class="story-block">
+    <span class="tag">貳 · 삼신</span>
+    <p>환웅은 홀로 다스리지 아니하였느니라. 그를 따르던 세 신하 — <span class="hj">풍백(風伯)</span>, <span class="hj">우사(雨師)</span>, <span class="hj">운사(雲師)</span> — 에게 각기 하늘의 권능을 나누어 내렸으니, 바람은 사람의 눈과 귀가 되고, 비는 사람을 먹이는 손이 되고, 구름은 사람을 무장케 하는 팔이 되었다 하더라.</p>
+    <p>세월이 흐르매 세 신하의 권능은 신화가 아니라 <span class="hj">회사(會社)</span>가 되었느니라. 나라마다 그 아래로 통합되니, 아사달은 나라가 아니라 하나의 거대한 <span class="hj">기업(企業)</span>이 되었다 이르노라.</p>
+  </div>
+
+  <div class="divider">◇ ◈ ◇</div>
+
+  <div class="story-block">
+    <span class="tag">參 · 신단수</span>
+    <p>환웅이 이르되, 하늘과 땅을 잇겠다 하여 거대한 나무 한 그루를 세우니, 이를 <span class="hj">신단수(神檀樹)</span>라 하였느니라. 잎새는 하늘에 닿아 <span class="hj">환웅</span>의 궁이 되고, 가지는 그를 섬기는 자들의 거처가 되고, 뿌리는 땅을 딛고 선 백성의 자리가 되었다 하더라.</p>
+    <p>이후 아사달의 모든 자는 신단수 어디에 서 있는가로 나뉘게 되었으니, 이는 곧 오르는 자와 오르지 못하는 자를 가르는 경계였느니라.</p>
+  </div>
+
+  <div class="divider">◇ ◈ ◇</div>
+
+  <div class="story-block">
+    <span class="tag">肆 · 웅호의 우화</span>
+    <p>전하여 이르기를, 곰과 범이 사람이 되고자 환웅을 찾아왔다 하였느니라. 곰은 그가 내린 쇠붙이와 회로(回路)를 몸에 받아들여 마침내 사람으로 인정받았고, 범은 이를 거부한 채 동굴을 나섰다 하니 — 이것이 오늘날 <span class="hj">웅족(熊族)</span>과 <span class="hj">호족(虎族)</span>, 두 용병단의 시초라 전하느니라.</p>
+    <p>받아들인 자는 힘을 얻었으되 무언가를 잃었고, 거부한 자는 순수함을 지켰으되 그 누구도 그들을 반기지 아니하였다 하더라.</p>
+  </div>
+
+  <div class="divider">◇ ◈ ◇</div>
+
+  <div class="story-block final">
+    <span class="tag">伍 · 지금</span>
+    <p>그로부터 수백 년이 흐르니, 아사달은 신단수와 같이 위로 갈수록 좁아지고 아래로 갈수록 무거워졌느니라. 그리고 지금, 천궁 깊은 곳으로부터 하나의 명(命)이 내려왔다 하더라.</p>
+    <p><span class="hj">신시개천(神市開天)</span>이, 다시 열리려 하는도다.</p>
+  </div>
+
+  <div style="margin-top:14vh; text-align:center; color:var(--paper-dim); font-size:12px; letter-spacing:0.1em;">
+    ↓ 아사달의 구조와 인물을 살펴보려면 계속 내려가세요
+  </div>
+</section>
+
+<!-- ============ 세계관 ============ -->
+<section id="world">
+  <div class="eyebrow">世界觀</div>
+  <h2 class="sec-title">아사달의 구조</h2>
+  <p class="sec-desc">2333년, 단군신화를 모티브로 한 종교 중심 사이버펑크 디스토피아. 도시 전체가 하나의 신단수 위계로 나뉘어 있다.</p>
+
+  <div class="world-grid">
+    <div class="tier leaf">
+      <h4>잎새 <span class="hj">(상층부)</span></h4>
+      <span class="hj-sub">葉 · LEAF</span>
+      <p>거대기업의 본사가 밀집한 최상층. 신단수 내부, 환웅만이 출입한다 알려진 천궁(天宮)이 있다. 살아 돌아온 자가 없다는 소문이 있다.</p>
+    </div>
+    <div class="tier branch">
+      <h4>가지 <span class="hj">(중층부)</span></h4>
+      <span class="hj-sub">枝 · BRANCH</span>
+      <p>기업 요직자와 공장, 왕검이 거처하는 구역. 귀족과 준상류층이 밀집하며, 신탁과 정치가 오가는 실질적 권력지대다.</p>
+    </div>
+    <div class="tier root">
+      <h4>뿌리 <span class="hj">(하층부)</span></h4>
+      <span class="hj-sub">根 · ROOT</span>
+      <p>일반 평민의 거주지. 치안이 나쁘고 범죄가 잦으나, 동시에 이물과 용병단이 자유롭게 활동하는 유일한 공간이기도 하다.</p>
+    </div>
+  </div>
+
+  <h3 style="font-size:19px; margin-bottom:6px; color:var(--paper);">삼신(三神) — 거대기업</h3>
+  <p class="sec-desc" style="margin-bottom:16px;">단군신화의 풍백·우사·운사에서 모티브를 딴 세 메가코프가 아사달의 실질적 지배자다.</p>
+  <div class="corp-row">
+    <div class="corp"><div class="name">풍백 <span class="hj">風伯</span></div><div class="biz">정보통신</div><p>아사달의 통신망과 방송, 네트워크(가람) 인프라를 구축·운영하는 정보통신 기업으로 알려져 있다.</p></div>
+    <div class="corp"><div class="name">우사 <span class="hj">雨師</span></div><div class="biz">생필품·식품</div><p>가전제품과 식료품을 생산·유통하며, 보급형 사이버웨어도 함께 제작하는 생활필수 기업으로 알려져 있다.</p></div>
+    <div class="corp"><div class="name">운사 <span class="hj">雲師</span></div><div class="biz">군수물품</div><p>군용 사이버웨어와 군수물자를 제작·공급하는 방위산업 기업으로 알려져 있다.</p></div>
+  </div>
+
+  <div class="codewall">
+    <h4>천부삼인 <span class="hj">天符三印</span> — 신성한 세 신기 (전승)</h4>
+    <div class="code-item"><span class="k">천부인 · 검</span><span class="v">환웅이 아사달을 세우며 내렸다 전해지는 신물. 실제 용도는 최고위 기밀로 분류되어 있다.</span></div>
+    <div class="code-item"><span class="k">천부인 · 거울</span><span class="v">마찬가지로 전승으로만 전해질 뿐, 실체가 공개된 바 없다.</span></div>
+    <div class="code-item"><span class="k">천부인 · 방울</span><span class="v">세 신기 중 가장 신성하게 여겨지나, 그 정체는 베일에 싸여 있다.</span></div>
+    <div class="code-item"><span class="k">신시개천</span><span class="v">환웅이 발동한다고 전해지는 계획. 정확한 내용은 확인된 바 없으며, 왕검 최고위 이상만 알고 있다는 소문이 있다.</span></div>
+  </div>
+</section>
+
+<!-- ============ 지역 ============ -->
+<section id="regions">
+  <div class="eyebrow">地域</div>
+  <h2 class="sec-title">지역</h2>
+  <p class="sec-desc">신단수 위계에 따라 잎새·가지·뿌리 세 구역으로 나뉩니다.</p>
+  <div id="regionAddNote">
+    지역을 추가하려면 아래 <code>&lt;script&gt;</code> 안 <code>REGIONS</code> 배열에 같은 형식의 객체를 추가하세요.
+  </div>
+
+  <div id="regionSections"></div>
+</section>
+
+<!-- ============ 인물 ============ -->
+<section id="characters">
+  <div class="eyebrow">人物</div>
+  <h2 class="sec-title">전체 인물</h2>
+  <p class="sec-desc">이름 또는 소속으로 검색하거나, 신단수 위계로 필터링할 수 있습니다.</p>
+
+  <div class="char-toolbar">
+    <input type="text" id="charSearch" placeholder="이름으로 검색…">
+    <select id="charFilter">
+      <option value="all">전체 위계</option>
+      <option value="leaf">잎새 (상층부)</option>
+      <option value="branch">가지 (중층부)</option>
+      <option value="root">뿌리 (하층부)</option>
+    </select>
+  </div>
+
+  <div class="char-grid" id="charGrid"></div>
+</section>
+
+<!-- ============ 용어 ============ -->
+<section id="terms">
+  <div class="eyebrow">用語</div>
+  <h2 class="sec-title">주요 용어</h2>
+  <p class="sec-desc">아사달에서 통용되는 은어와 직책명입니다.</p>
+  <div class="term-list" id="termList"></div>
+</section>
+
+<footer>
+  <span class="hj">阿斯達 年代記</span> · 2333년, 신단수 아래에서
+</footer>
+
+<div id="modalOverlay">
+  <div class="modal" id="modalContent"></div>
+</div>
+<script>
+/* =========================================================
+   지역 추가 가이드: 아래 REGIONS 배열에 객체를 추가하세요.
+   { id: "고유id", tier: "leaf|branch|root", name:"지역명",
+     hj:"한자명", desc:"설명" }
+   ========================================================= */
+const REGIONS = [
+  /* ===== 잎새 (상층부) 10 ===== */
+  { id:"cheongung", tier:"leaf", name:"천궁", hj:"天宮 · 잎새 최상부", desc:"신단수 잎새 내부, 환웅만이 출입한다 알려진 성역. 살아 돌아온 자가 없다는 소문이 전해진다." },
+  { id:"corpdistrict", tier:"leaf", name:"기업지구", hj:"잎새 업무구역", desc:"풍백·우사·운사 세 메가코프의 본사가 밀집한 상층 업무지대. 도시의 모든 결정이 이곳에서 내려진다." },
+  { id:"pungbaektower", tier:"leaf", name:"풍백타워", hj:"風伯塔", desc:"풍백의 본사가 위치한 첨탑. 도시 전역의 통신·감시 데이터가 이곳으로 모인다는 소문이 있다." },
+  { id:"usatower", tier:"leaf", name:"우사타워", hj:"雨師塔", desc:"우사의 본사 건물. 생필품 유통과 보급형 사이버웨어 공급 계획이 이곳에서 결정된다." },
+  { id:"unsatower", tier:"leaf", name:"운사타워", hj:"雲師塔", desc:"운사의 본사. 군수물자 개발과 방위 계약이 이 안에서 이뤄진다고 알려져 있다." },
+  { id:"councilhall", tier:"leaf", name:"잎새회당", hj:"會堂", desc:"삼신이 한자리에 모여 아사달의 주요 정책을 논의하는 회의실. 회의 내용은 철저히 비공개다." },
+  { id:"skygarden", tier:"leaf", name:"공중정원", hj:"잎새 사교구역", desc:"잎새 최상류층의 사교 모임이 열리는 공중 정원. 뿌리에서는 상상할 수 없는 사치가 일상처럼 오간다." },
+  { id:"observatory", tier:"leaf", name:"전망대", hj:"잎새 최상단", desc:"잎새 꼭대기에서 아사달 전경을 내려다볼 수 있는 전망 시설. 초청받은 자만 출입할 수 있다." },
+  { id:"heirmanor", tier:"leaf", name:"후계자궁", hj:"잎새 사저구역", desc:"삼신 후계자들이 거처하며 후계 수업을 받는 구역. 은밀한 후계 경쟁이 벌어진다고 전해진다." },
+  { id:"weatherchamber", tier:"leaf", name:"천기실", hj:"天氣室", desc:"도시의 날씨와 대기를 인위적으로 조절한다고 알려진 시설. 정확한 원리는 외부에 알려지지 않았다." },
+
+  /* ===== 가지 (중층부) 10 ===== */
+  { id:"sindansu", tier:"branch", name:"신단수 승강로", hj:"神檀樹 · 경계지대", desc:"잎새·가지·뿌리를 잇는 거대 엘리베이터. 계급 이동이 가능한 유일한 통로이자 가장 삼엄한 감시구역." },
+  { id:"wanggeomgung", tier:"branch", name:"왕검궁", hj:"가지 종교행정구역", desc:"왕검들이 거처하며 신탁을 해석하고 계율을 집행하는 구역. 귀족과 신도들이 모여든다." },
+  { id:"broadcast", tier:"branch", name:"가지거리", hj:"가지 유흥·언론지구", desc:"선녀들의 무대와 사관들의 언론사가 모인 구역. 화려함 뒤로 정보전이 끊이지 않는다." },
+  { id:"biwang-hq", tier:"branch", name:"비왕본부", hj:"가지 치안본부", desc:"아사달의 치안을 담당하는 비왕(경찰)들의 총본부. 이물 색출 작전이 이곳에서 지휘된다." },
+  { id:"factory", tier:"branch", name:"공장지대", hj:"가지 생산구역", desc:"우사·운사의 생산라인이 밀집한 노동구역. 사고와 산업재해가 잦지만 보고되지 않는 경우가 많다." },
+  { id:"sagwan-bureau", tier:"branch", name:"사관국", hj:"史官局", desc:"사관들이 소속된 언론 기관. 아사달의 공식 소식 대부분이 이곳을 거쳐 나간다." },
+  { id:"branch-market", tier:"branch", name:"시장", hj:"가지 상업구역", desc:"가지 주민들이 오가는 상업 거리. 뿌리보다 정돈되어 있으나 활기는 덜하다." },
+  { id:"oracle-garden", tier:"branch", name:"정원", hj:"가지 의식구역", desc:"왕검들이 신탁을 받는다고 알려진 정원. 의식이 열릴 때는 외부인의 출입이 엄격히 통제된다." },
+  { id:"branch-residence", tier:"branch", name:"가지주거구", hj:"가지 주택가", desc:"기업 요직자와 준귀족들이 거주하는 주택가. 잎새만큼은 아니나 뿌리보다는 확실히 안전하다." },
+  { id:"wanggeom-academy", tier:"branch", name:"왕검학당", hj:"가지 교육기관", desc:"신진 왕검을 양성하는 교육기관. 젊은 왕검들이 이곳을 거쳐 배출된다." },
+
+  /* ===== 뿌리 (하층부) 10 ===== */
+  { id:"slum", tier:"root", name:"빈민가", hj:"根 · 뿌리 주거지", desc:"일반 평민들의 거주지. 치안이 나쁘고 범죄가 잦지만, 동시에 뿌리 사람들의 유일한 안식처다." },
+  { id:"blackmarket", tier:"root", name:"매듭시장", hj:"뿌리 암시장", desc:"이물, 매듭지기, 제마사가 모여 거래하는 지하 시장. 아사달의 공식 경제와는 무관하게 돌아간다." },
+  { id:"territory", tier:"root", name:"웅호 경계지", hj:"뿌리 세력권", desc:"웅족과 호족, 두 용병단의 영역이 나뉘는 경계 구역. 두 세력의 긴장이 상시 존재한다." },
+  { id:"junkyard", tier:"root", name:"폐기물처리장", hj:"뿌리 산업폐기구역", desc:"아사달 전역의 산업 폐기물이 모이는 구역. 위험하지만 쓸만한 부품을 건질 수 있어 이물들이 종종 드나든다." },
+  { id:"undernet", tier:"root", name:"지하가람", hj:"뿌리 지하시설", desc:"가람 서버가 밀집한 지하 시설. 공식적으로는 존재하지 않는 곳으로 취급된다." },
+  { id:"redlight", tier:"root", name:"뒷골목 유흥가", hj:"뿌리 유흥구역", desc:"뿌리에서 유일하게 밤늦도록 불이 꺼지지 않는 거리. 온갖 거래와 소문이 이곳을 거쳐 간다." },
+  { id:"workshop-street", tier:"root", name:"제마사 공방거리", hj:"뿌리 공방구역", desc:"제마사들의 공방이 늘어선 거리. 사이버웨어 시술과 수리가 은밀하게 이뤄진다." },
+  { id:"ruined-shrine", tier:"root", name:"폐성소", hj:"뿌리 폐허", desc:"환웅 이전 신앙의 흔적이 남은 버려진 신전. 지금은 아무도 참배하지 않는다." },
+  { id:"sewer", tier:"root", name:"하수도", hj:"뿌리 지하통로", desc:"도시 아래를 가로지르는 하수 통로. 공식 지도에는 없는 길이 많아 밀수와 도주에 이용된다." },
+  { id:"root-refugee", tier:"root", name:"이재민촌", hj:"뿌리 임시거주지", desc:"재해나 단속으로 거처를 잃은 이들이 모여 만든 임시 거주지. 공식적인 지원은 거의 없다." },
+];
+
+/* =========================================================
+   인물 추가 가이드: CHARACTERS 배열에 객체를 추가하세요.
+   code: 이미지 코드(P#), tier: leaf|branch|root (신단수 위계)
+   img: /img/{번호}.png  형태로 자동 생성 (code의 P를 뗀 숫자 사용)
+   ========================================================= */
+const CHARACTERS = [
+  {code:"P27", name:"환웅", role:"미지의 존재", tier:"leaf", age:"불명", gender:"불명", keywords:["초월적","무표정","절대적"], desc:"실체를 직접 목격한 자가 없음, 천궁 내부에서 신탁 형태의 음성으로만 존재를 드러냄, 모든 명령은 왕검을 통해 하달됨.", quote:"신시는, 다시 열린다."},
+
+  {code:"P28", name:"소이", role:"풍백 총수", tier:"leaf", age:"58", gender:"여", keywords:["냉혹","계산적","완벽주의"], desc:"가람 전체를 감시망 아래 두는 것이 사명이라 믿음, 감정을 배제한 판단으로 유명.", quote:"예외는 없어. 규칙을 만든 이유를 잊지 마."},
+  {code:"P29", name:"진강", role:"풍백 보안본부장", tier:"leaf", age:"45", gender:"남", keywords:["강압적","충성심","무자비"], desc:"이물 색출과 처형을 지휘, 소이에게 절대적 충성.", quote:"잡아. 살려서 데려올 필요 없다."},
+  {code:"P30", name:"하람", role:"풍백 선전총괄", tier:"leaf", age:"33", gender:"여", keywords:["가식적 친절","능수능란","이중적"], desc:"아사달 시민들에게 보여지는 풍백의 얼굴, 뒤에서는 정보 조작을 지휘.", quote:"여러분의 안전이 저희의 전부랍니다♡"},
+  {code:"P31", name:"을파", role:"풍백 수석 엔지니어", tier:"leaf", age:"40", gender:"남", keywords:["괴짜","몰입","무심"], desc:"감시 AI 개발자, 사람보다 코드에 더 애착을 느낌.", quote:"…이 로그, 왜 여기서 끊기지…"},
+  {code:"P32", name:"사금", role:"풍백 소속 이물 추적 전문가", tier:"leaf", age:"29", gender:"여", keywords:["집요","냉소","프로의식"], desc:"도주한 이물을 끝까지 쫓는 것으로 악명 높음.", quote:"도망칠수록 재밌어지는데."},
+  {code:"P33", name:"단이", role:"풍백 말단 감시요원", tier:"leaf", age:"24", gender:"남", keywords:["소심","성실","죄책감"], desc:"실시간으로 시민을 감청하는 업무에 회의감을 느끼기 시작함.", quote:"저기… 이거, 보고 안 해도 되지 않을까요…"},
+
+  {code:"P34", name:"마루", role:"우사 총수", tier:"leaf", age:"36", gender:"여", keywords:["보수적","실리주의"], desc:"하층부를 먹여 살린다는 명분으로 착취를 정당화함.", quote:"내가 먹인 입이 몇인데. 감사할 줄 알아야지."},
+  {code:"P35", name:"다혜", role:"우사 생산관리이사", tier:"leaf", age:"47", gender:"여", keywords:["완고","효율제일주의"], desc:"통조림 생산라인의 불량률 하나에도 예민함.", quote:"숫자로 말해. 감정 말고."},
+  {code:"P36", name:"봉삼", role:"우사 공장 감독관", tier:"leaf", age:"52", gender:"남", keywords:["거칠음","현장주의","다혈질"], desc:"현장 노동자들 사이에서 공포의 대상.", quote:"손 놀려! 오늘 물량 못 채우면 다 남는다!"},
+  {code:"P37", name:"소란", role:"우사 유통망 책임자", tier:"leaf", age:"36", gender:"여", keywords:["사교적","뒷거래에 능함"], desc:"하층부 매듭지기들과 은밀히 거래 트는 것으로 유명.", quote:"아이참, 이 정도는 서로 좋자고 하는거 아니겠어요?"},
+  {code:"P38", name:"두리", role:"우사 사이버웨어 보급팀 연구원", tier:"leaf", age:"27", gender:"남", keywords:["내성적","죄책감","완벽주의"], desc:"저가형 사이버웨어의 부작용 사례를 알고도 침묵함.", quote:"그, 그게… 부작용 보고서는 이미 올렸는데요…"},
+  {code:"P39", name:"갑순", role:"우사 하층부 담당 영업", tier:"leaf", age:"44", gender:"여", keywords:["능글","생색","정 많음"], desc:"뿌리 주민들과는 안면이 넓음, 이문 남기는 데는 철저함.", quote:"에고, 내가 이거 특별히 싸게 주는 거야, 알지?"},
+
+  {code:"P40", name:"철웅", role:"운사 총수", tier:"leaf", age:"55", gender:"남", keywords:["호전적","야심","무자비"], desc:"신시개천 계획에 가장 적극적으로 협조하는 인물.", quote:"전쟁이 무기를 팔리게 하지. 나쁠 거 없잖아?"},
+  {code:"P41", name:"강산", role:"운사 무기개발총책", tier:"leaf", age:"39", gender:"남", keywords:["광적인 열정","도덕관념 희박"], desc:"인체실험에 가까운 사이버웨어 연구를 주도.", quote:"이거 보세요, 이 반응속도! 예술이지 않습니까?"},
+  {code:"P42", name:"려경", role:"운사 암시장 거래 총괄", tier:"leaf", age:"41", gender:"여", keywords:["교활","실리적","냉정"], desc:"비허가 물품 유통망의 실질적 지배자.", quote:"가격은 협상 가능합니다. 물건은, 아니고요."},
+  {code:"P43", name:"백호", role:"운사 사이버웨어 시술 책임자", tier:"leaf", age:"34", gender:"남", keywords:["무심","프로의식","냉담"], desc:"통증에 무감각한 것으로 유명, 시술대상을 부품처럼 취급.", quote:"마취는 선택입니다. 비용이 다르니까요."},
+  {code:"P44", name:"진서", role:"운사 군수품 밀수 담당", tier:"leaf", age:"26", gender:"여", keywords:["대범","신경질적","눈치 빠름"], desc:"위험한 거래일수록 눈이 반짝임.", quote:"시간 없어, 됐고 얼마면 되는데."},
+  {code:"P45", name:"오록", role:"운사 사설 경비대장", tier:"leaf", age:"48", gender:"남", keywords:["과묵","충성","폭력적"], desc:"회사 자산이라면 사람이든 물건이든 지키는 것이 임무.", quote:"막아. 이유는 안 궁금해."},
+
+  {code:"P22", name:"신단", role:"왕검 최고위", tier:"branch", age:"53", gender:"남", keywords:["근엄","광신","위선"], desc:"환웅의 목소리를 유일하게 해석한다 주장, 신시개천을 신성한 정화로 포장함.", quote:"환웅께서는 이미 정하셨습니다. 우리는 따를 뿐입니다."},
+  {code:"P23", name:"소하", role:"왕검 계율감찰 담당", tier:"branch", age:"38", gender:"여", keywords:["냉정","계율집착","은밀함"], desc:"교리에서 어긋난 자를 색출, 겉으로는 자비를 말하나 처분은 냉혹함.", quote:"…자비란, 정화 이후에나 논할 수 있는 것이지요."},
+  {code:"P24", name:"이안", role:"신진 왕검", tier:"branch", age:"26", gender:"남", keywords:["순진한 광신","열정","의심 없음"], desc:"진심으로 환웅을 구원자라 믿는 얼마 안 되는 인물.", quote:"저는 믿습니다! 신시가 열리면 모두가 구원받을 거예요!"},
+  {code:"P25", name:"두식", role:"왕검 감찰관", tier:"branch", age:"34", gender:"남", keywords:["엄격","의심 많음","냉혹"], desc:"하층부 침투한 이물이나 배교자를 색출하는 실무 책임자.", quote:"의심스러운 자는 일단 잡아둡니다. 억울하면 밝히겠죠."},
+  {code:"P26", name:"미르", role:"왕검 외교·사교 담당", tier:"branch", age:"35", gender:"여", keywords:["우아함","이중적","정치적"], desc:"귀족 사이의 이해관계를 조율하며 세를 불림.", quote:"호호, 서로 얼굴 붉힐 일은 아니지 않겠어요?"},
+
+  {code:"P7", name:"여울", role:"사관", tier:"branch", age:"22", gender:"여성", keywords:["활발","겁없음","대책없음"], desc:"특종을 찾기 위해서라면 어디든 가는 사관, 정의로운 사관으로 알려지고 귀여운 외모로 인해 팬덤이 큼.", quote:"자, 들어가보자!"},
+  {code:"P4", name:"해씨", role:"비왕", tier:"branch", age:"?", gender:"남성(추측, 로봇)", keywords:["과묵","미스터리"], desc:"구형 머리를 가진 로봇?, 강한 무력을 지님.", quote:"(나, 화남)"},
+  {code:"P2", name:"새나", role:"선녀", tier:"branch", age:"20", gender:"여", keywords:["연기","우울","겁쟁이"], desc:"아사달 최고의 아이돌로 활동중, 무대에서와 다르게 겁이 많고 우울한 성격.", quote:"아.. 아무것도 아니에요!"},
+  {code:"P21", name:"소율", role:"신인 선녀", tier:"branch", age:"19", gender:"여", keywords:["거만","완벽주의"], desc:"신인 선녀, 사람들을 깔보는 경향.", quote:"너 지금 뭐하는것이냐?"},
+  {code:"P3", name:"덕봉", role:"이물(스카우트)", tier:"branch", age:"?", gender:"없음(로봇)", keywords:["귀?여움","쾌활","여유"], desc:"가지에서 활동하는 이물, 모니터 머리를 가짐, 모니터에 이모티콘을 띄워 감정표현.", quote:"헤헿 감사해여! ( v^-゜)♪"},
+
+  {code:"P1", name:"비파", role:"이물", tier:"root", age:"21", gender:"여", keywords:["능청","자만","경계심"], desc:"뿌리에서 활동하는 이물, 실력 출중, 외부인 경계심 큼.", quote:"더 다가오면 네 정보가 아사달 전체로 퍼지는걸 보게 될걸?"},
+
+  {code:"P8", name:"고마", role:"웅족 용병단장", tier:"root", age:"27", gender:"여", keywords:["이성적","냉철","무심"], desc:"팔을 펄스를 단 로봇팔로 개조한 웅족 용병단장.", quote:"그래, 그렇게 하던가."},
+  {code:"P9", name:"웅녀", role:"웅족 용병 · 전략가", tier:"root", age:"25", gender:"여", keywords:["감정 X"], desc:"기계에 더 가까운 인간, 손가락에서 에너지가 분출되는 실을 사용함, 전략가 역할.", quote:"그렇다"},
+  {code:"P10", name:"그루", role:"웅족 용병", tier:"root", age:"24", gender:"남", keywords:["능청","츤데레","감정적"], desc:"등에 기계 거미 다리를 달고 있음, 가장 인간적인 편, 암살특화.", quote:"하핫, 그러는게 좋으려나요?"},
+  {code:"P12", name:"매화", role:"웅족 용병", tier:"root", age:"20", gender:"남(오토코노코)", keywords:["사이코패스","쾌활"], desc:"양 팔이 기계로 대체됨, 난전 특화.", quote:"아하핫-! 근데 그거 안아파?"},
+  {code:"P11", name:"한결", role:"웅족 용병", tier:"root", age:"28", gender:"여", keywords:["호전적","광기"], desc:"양 손이 기계로 대체됨, 거대한 에너지블레이드, 전투특화.", quote:"피..피.. 저 목을..."},
+  {code:"P13", name:"여희", role:"웅족 정보원", tier:"root", age:"21", gender:"여", keywords:["이중적","연약한척","영악"], desc:"약한척 해 정보를 얻거나 배신, 양쪽 눈 의안(티 안남), 정보원.", quote:"사.. 살려줘요.."},
+
+  {code:"P14", name:"아랑", role:"호족 용병단장", tier:"root", age:"32", gender:"남", keywords:["침착","포커페이스","동료애"], desc:"침착하게 호족 용병단을 이끄는 용병단장, 신체능력 매우 뛰어남.", quote:"진정하고, 집중이나 해"},
+  {code:"P15", name:"범이", role:"호족 용병", tier:"root", age:"30", gender:"남", keywords:["불같은 성미","의리","직설적"], desc:"동료를 위해서라면 손익 안 따지는 성격.", quote:"내 편 건드리면 그때부턴 셈 안 해."},
+  {code:"P16", name:"소야", role:"호족 정찰 담당", tier:"root", age:"25", gender:"여", keywords:["침착","예리","관찰력"], desc:"전투보다 상황 판단에 능함.", quote:"셋. 뒤쪽에서 셋 더 온다."},
+  {code:"P17", name:"대호", role:"호족 용병단 고참", tier:"root", age:"38", gender:"남", keywords:["과묵","노련함","책임감"], desc:"신참들을 챙기는 실질적 부단장 역할.", quote:"다치지만 마라. 나머진 내가 알아서 한다."},
+  {code:"P18", name:"표연", role:"호족 용병단 막내", tier:"root", age:"23", gender:"여", keywords:["경쾌함","자유분방","반골"], desc:"왕검과의 관계 나쁜 것에 오히려 자부심을 느낌.", quote:"우리가 걔들 도움 받은 적 있어? 없잖아, 그니까 당당해도 돼."},
+  {code:"P19", name:"산군", role:"호족 용병단 원로", tier:"root", age:"45", gender:"남", keywords:["카리스마","엄격","명예중시"], desc:"사이버웨어 없이 순수 신체능력만으로 살아남은 것에 자부심.", quote:"손에 쇠붙이 달지 않아도, 나는 여태 살아있다."},
+
+  {code:"P5", name:"달래", role:"매듭지기", tier:"root", age:"22", gender:"여", keywords:["능청","친화력 높음","매혹"], desc:"사람끼리 이어주거나 의뢰 중간 단계를 맡음.", quote:"어머, 여기는 처음오셨나봐?"},
+  {code:"P20", name:"하나", role:"매듭지기", tier:"root", age:"26", gender:"여", keywords:["영악함","정보수집광","중립적"], desc:"뿌리 소속 매듭지기, 달래보다 계산적이고 어느 쪽에도 확실히 붙지 않음.", quote:"정보값은 별도예요, 아시죠?"},
+  {code:"P6", name:"무치", role:"제마사", tier:"root", age:"21", gender:"남", keywords:["무뚝뚝","성실","부끄럼 많음"], desc:"사이버웨어나 장비를 수리하거나 시술해주는 기술자.", quote:"...그! 고.. 고마워"},
+];
+
+const TERMS = [
+  {name:"가람", hj:"江", desc:"아사달의 네트워크망을 강에 빗대어 지칭하는 말."},
+  {name:"이물", hj:"異物", desc:"가람을 돌아다니는 넷러너(해커)를 지칭. 본래 낮춰 부르던 말이었으나 굳어진 명칭이다. 주로 하층부 소속이나, 왕검이나 기업에서 스카우트되는 경우도 있다."},
+  {name:"매듭지기", hj:"", desc:"중개사와 같은 역할을 하는 픽서. 하층부 소속."},
+  {name:"비왕", hj:"裨王", desc:"경찰을 지칭하는 말. 중층부 소속."},
+  {name:"선녀", hj:"仙女", desc:"아이돌을 지칭하는 말. 중층부 소속."},
+  {name:"제마사", hj:"制魔師", desc:"리퍼닥과 테키를 합친 역할. 하층부 소속."},
+  {name:"왕검", hj:"王儉", desc:"환웅을 섬기는 신관. 중층부 소속."},
+  {name:"사관", hj:"史官", desc:"기자를 지칭하는 말. 중층부 소속."},
+  {name:"천부인 / 천부삼인", hj:"天符三印", desc:"환웅이 도시를 세우며 설치했다고 전해지는 세 신기. 실제 용도와 정체는 공개된 바 없으며, 최고위 기밀로 다뤄진다는 소문만 있다."},
+  {name:"단군 / 신시개천", hj:"神市開天", desc:"환웅이 발동하는 계획으로, 아사달 하층·중층을 극소수만 남기고 몰살한 뒤 새로운 아사달을 세우는 것을 목표로 한다."},
+];
+
+/* ================= 렌더링 ================= */
+const tierLabel = {leaf:"잎새", branch:"가지", root:"뿌리"};
+
+function imgTag(code){
+  const num = code.replace("P","");
+  return `<img src="/img/${num}.png" alt="" onerror="this.remove();">`;
+}
+
+const regionSections = document.getElementById("regionSections");
+["leaf","branch","root"].forEach(tier=>{
+  const group = REGIONS.filter(r=>r.tier===tier);
+  const wrap = document.createElement("div");
+  wrap.className = "region-tier-group";
+  wrap.innerHTML = `<h3 class="region-tier-title tier-${tier}">${tierLabel[tier]}</h3>`;
+  const grid = document.createElement("div");
+  grid.className = "region-grid";
+  group.forEach(r=>{
+    const card = document.createElement("div");
+    card.className = "region-card";
+    card.innerHTML = `
+      <span class="tier-tag ${r.tier}">${tierLabel[r.tier]}</span>
+      <h4>${r.name}</h4>
+      <span class="hj-sub">${r.hj}</span>
+      <p>${r.desc}</p>
+    `;
+    grid.appendChild(card);
+  });
+  wrap.appendChild(grid);
+  regionSections.appendChild(wrap);
+});
+
+/* 전체 인물 그리드 */
+const charGrid = document.getElementById("charGrid");
+function renderCharGrid(){
+  const q = document.getElementById("charSearch").value.trim().toLowerCase();
+  const f = document.getElementById("charFilter").value;
+  charGrid.innerHTML = "";
+  CHARACTERS.filter(c=>{
+    const matchQ = !q || c.name.toLowerCase().includes(q) || c.role.toLowerCase().includes(q);
+    const matchF = f==="all" || c.tier===f;
+    return matchQ && matchF;
+  }).forEach(c=>{
+    const card = document.createElement("div");
+    card.className = "char-card";
+    card.innerHTML = `
+      <div class="thumb">${imgTag(c.code)}<span class="init">${c.name[0]}</span></div>
+      <div class="nm">${c.name}</div>
+      <div class="rl">${c.role}</div>
+    `;
+    card.addEventListener("click", ()=>openModal(c.code));
+    charGrid.appendChild(card);
+  });
+}
+document.getElementById("charSearch").addEventListener("input", renderCharGrid);
+document.getElementById("charFilter").addEventListener("change", renderCharGrid);
+renderCharGrid();
+
+/* 모달 */
+const overlay = document.getElementById("modalOverlay");
+const modalContent = document.getElementById("modalContent");
+function openModal(code){
+  const c = CHARACTERS.find(x=>x.code===code);
+  if(!c) return;
+  modalContent.innerHTML = `
+    <button class="close" onclick="closeModal()">✕</button>
+    <div class="banner"></div>
+    <div class="portrait">${imgTag(c.code)}<span class="init">${c.name[0]}</span></div>
+    <div class="mbody">
+      <div class="mname">${c.name}</div>
+      <div class="mrole">${c.role}</div>
+      <div class="mmeta">
+        <span>${c.gender}</span><span>${c.age===  "불명" ? "나이 불명" : c.age+"세"}</span><span>${tierLabel[c.tier]}</span>
+      </div>
+      <div class="mkeywords">${c.keywords.map(k=>`<span>${k}</span>`).join("")}</div>
+      <p class="mdesc">${c.desc}</p>
+      <div class="mquote">「${c.quote}」</div>
+    </div>
+  `;
+  overlay.classList.add("open");
+}
+function closeModal(){ overlay.classList.remove("open"); }
+overlay.addEventListener("click", e=>{ if(e.target===overlay) closeModal(); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeModal(); });
+
+/* 용어 아코디언 */
+const termList = document.getElementById("termList");
+TERMS.forEach(t=>{
+  const item = document.createElement("div");
+  item.className = "term";
+  item.innerHTML = `
+    <div class="term-q"><span class="tname">${t.name}${t.hj?`<span class="hj">${t.hj}</span>`:""}</span><span class="arrow">▾</span></div>
+    <div class="term-a"><p>${t.desc}</p></div>
+  `;
+  item.querySelector(".term-q").addEventListener("click", ()=>{
+    const wasOpen = item.classList.contains("open");
+    document.querySelectorAll(".term").forEach(t=>t.classList.remove("open"));
+    if(!wasOpen) item.classList.add("open");
+  });
+  termList.appendChild(item);
+});
+
+/* 스크롤 리빌 + 배경 전환 + 네비 하이라이트 */
+const blocks = document.querySelectorAll(".story-block");
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add("visible"); });
+}, {threshold:0.25});
+blocks.forEach(b=>io.observe(b));
+
+window.addEventListener("scroll", ()=>{
+  const progress = Math.min(window.scrollY / (document.getElementById("prologue").offsetHeight), 1);
+  const bgfx = document.getElementById("bgfx");
+  const r1 = 163 + (210-163)*progress, g1 = 52 + (74-52)*progress, b1 = 31 + (46-31)*progress;
+  bgfx.style.background = `
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(${r1|0},${g1|0},${b1|0},${0.10+progress*0.05}), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 100%, rgba(61,90,104,${0.12+progress*0.08}), transparent 60%)`;
+
+  const turn = 1 + Math.floor(progress*40) + Math.floor(window.scrollY/400);
+  document.getElementById("turnCounter").textContent = "TURN " + String(turn).padStart(3,"0");
+});
+
+/* nav active state + mobile toggle */
+const navLinks = document.querySelectorAll(".links a");
+const sections = [...navLinks].map(a=>document.querySelector(a.getAttribute("href")));
+window.addEventListener("scroll", ()=>{
+  let idx = 0;
+  sections.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top < 140) idx = i; });
+  navLinks.forEach((a,i)=>a.classList.toggle("active", i===idx));
+});
+document.getElementById("navToggle").addEventListener("click", ()=>{
+  document.getElementById("navLinks").classList.toggle("open");
+});
+navLinks.forEach(a=>a.addEventListener("click", ()=>document.getElementById("navLinks").classList.remove("open")));
+</script>
+</body>
+</html>
